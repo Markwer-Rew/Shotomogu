@@ -4,14 +4,15 @@
 #include "GameFramework/Actor.h"
 #include "DamageNumberActor.generated.h"
 
-class UTextRenderComponent;
-class UStaticMeshComponent;
+class UCanvas;
+class UCanvasRenderTarget2D;
 class UMaterialInstanceDynamic;
+class UProceduralMeshComponent;
 
 /**
  * Short lived floating damage number: orange digits on a ten pointed star badge.
- * Rises, pops in, fades out and destroys itself.
- * Critical hits are bigger and prefixed with "CRIT".
+ * The star and the outlined digits are baked into a single render target and shown
+ * on one camera facing quad, so the number can never flicker between layers.
  */
 UCLASS()
 class MYPROJECT_API ADamageNumberActor : public AActor
@@ -44,23 +45,30 @@ public:
 protected:
 	virtual void Tick(float DeltaSeconds) override;
 
+	UFUNCTION()
+	void HandleCanvasUpdate(UCanvas* Canvas, int32 Width, int32 Height);
+
 private:
 	UPROPERTY()
-	TObjectPtr<UTextRenderComponent> FillText;
-
-	UPROPERTY()
-	TObjectPtr<UTextRenderComponent> OutlineText;
-
-	UPROPERTY()
-	TObjectPtr<UStaticMeshComponent> Badge;
+	TObjectPtr<UProceduralMeshComponent> Badge;
 
 	UPROPERTY()
 	TObjectPtr<UMaterialInstanceDynamic> BadgeMaterial;
 
-	float Damage = 0.0f;
+	UPROPERTY()
+	TObjectPtr<UCanvasRenderTarget2D> CanvasTarget;
+
+	FString DisplayString;
 	bool bCritical = false;
+	FLinearColor DigitColor = FLinearColor::White;
+	FLinearColor OutlineColor = FLinearColor::Black;
+	FLinearColor BadgeColor = FLinearColor::White;
+
 	FVector Drift = FVector::ZeroVector;
 	float Age = 0.0f;
 	float BaseWorldSize = 26.0f;
-	float BadgeWorldSize = 0.0f;
+	float TextPixelHeight = 74.0f;
+	float CritLabelPixelHeight = 40.0f;
+	float PlaneWidth = 100.0f;
+	float PlaneHeight = 100.0f;
 };
