@@ -14,6 +14,10 @@ public class MyProject : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "GameplayAbilities", "GameplayTasks", "GameplayTags", "ProceduralMeshComponent", "AIModule", "NavigationSystem" });
 
+
+
+
+
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 		
