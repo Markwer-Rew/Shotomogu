@@ -19,7 +19,12 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="784e7c12-c0b6-47d2-b970-3d0d5f494995" name="Changes" comment="" />
+    <list default="true" id="784e7c12-c0b6-47d2-b970-3d0d5f494995" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.MyProject/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MyProject/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Interface/WBP_Coin_and_Soul.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Interface/WBP_Coin_and_Soul.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Models/Coin/BP_Coin.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Models/Coin/BP_Coin.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/89/VUXP0SKEFF7GK0UC8FPQT8.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/89/VUXP0SKEFF7GK0UC8FPQT8.uasset" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -61,7 +66,7 @@
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "NewAbilities",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -238,6 +243,7 @@
       <workItem from="1794259241763" duration="1129000" />
       <workItem from="1794334501595" duration="1440000" />
       <workItem from="1796683987924" duration="671000" />
+      <workItem from="1796743214517" duration="745000" />
     </task>
     <servers />
   </component>
