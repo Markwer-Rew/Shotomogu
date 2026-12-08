@@ -14,6 +14,18 @@ public class MyProject : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "GameplayAbilities", "GameplayTasks", "GameplayTags", "ProceduralMeshComponent", "AIModule", "NavigationSystem" });
 
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.AddRange(new string[] {
+				"UnrealEd",
+				"BlueprintGraph",
+				"BlueprintEditorLibrary",
+				"Kismet",
+				"KismetCompiler",
+				"EditorScriptingUtilities"
+			});
+		}
+
 
 
 

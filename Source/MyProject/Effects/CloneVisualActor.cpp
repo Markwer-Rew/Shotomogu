@@ -62,6 +62,8 @@ void ACloneVisualActor::Init(USkeletalMeshComponent* SourceMesh)
 		return;
 	}
 
+	SourceMeshWeak = SourceMesh;
+
 	CloneMesh->SetSkeletalMeshAsset(SourceMesh->GetSkeletalMeshAsset());
 	CloneMesh->SetMasterPoseComponent(SourceMesh);
 
@@ -95,19 +97,27 @@ void ACloneVisualActor::Init(USkeletalMeshComponent* SourceMesh)
 
 FVector ACloneVisualActor::GetMuzzleLocation() const
 {
-	if (CloneMesh)
+	// Use the player mesh hand socket (always valid) and offset it to this clone.
+	if (USkeletalMeshComponent* Source = SourceMeshWeak.Get())
 	{
 		static const FName SocketCandidates[] = { FName("hand_r"), FName("Hand_R"), FName("hand_R") };
 		for (const FName& SocketName : SocketCandidates)
 		{
-			if (CloneMesh->GetSocketByName(SocketName))
+			if (Source->GetSocketByName(SocketName))
 			{
-				return CloneMesh->GetSocketLocation(SocketName);
+				const AActor* SourceOwner = Source->GetOwner();
+				const FVector OwnerOffset = SourceOwner ? (GetActorLocation() - SourceOwner->GetActorLocation()) : FVector::ZeroVector;
+				return Source->GetSocketLocation(SocketName) + OwnerOffset;
 			}
 		}
-		return CloneMesh->GetComponentLocation();
 	}
-	return GetActorLocation();
+
+	// Same fallback the player uses when the mesh has no hand socket:
+	// slightly in front, to the right and at hand height.
+	return GetActorLocation()
+		+ GetActorForwardVector() * 55.0f
+		+ GetActorRightVector() * 18.0f
+		+ FVector(0.0f, 0.0f, 18.0f);
 }
 
 void ACloneVisualActor::ApplyMaterial()

@@ -8,9 +8,7 @@
 
 namespace
 {
-	const FLinearColor ArcColor(8.0f, 4.2f, 0.9f, 1.0f);
-
-	UTexture2D* GetWhiteTexture()
+	UTexture2D* GetPreviewWhiteTexture()
 	{
 		static TStrongObjectPtr<UTexture2D> WhiteTexture;
 		if (!WhiteTexture.IsValid())
@@ -45,7 +43,7 @@ namespace
 		return WhiteTexture.Get();
 	}
 
-	UMaterialInterface* GetBaseMaterial()
+	UMaterialInterface* GetPreviewBaseMaterial()
 	{
 		static TStrongObjectPtr<UMaterialInterface> BaseMaterial;
 		if (!BaseMaterial.IsValid())
@@ -71,6 +69,15 @@ AGrenadeArcPreviewActor::AGrenadeArcPreviewActor()
 	InitialLifeSpan = 0.0f;
 }
 
+void AGrenadeArcPreviewActor::SetArcTint(const FLinearColor& InTint)
+{
+	ArcTint = InTint;
+	if (Material)
+	{
+		Material->SetVectorParameterValue(TEXT("TintColorAndOpacity"), ArcTint);
+	}
+}
+
 void AGrenadeArcPreviewActor::UpdateArc(const TArray<FVector>& Points, const FVector& ViewLocation)
 {
 	if (Points.Num() < 2)
@@ -80,14 +87,14 @@ void AGrenadeArcPreviewActor::UpdateArc(const TArray<FVector>& Points, const FVe
 
 	if (!Material)
 	{
-		if (UMaterialInterface* BaseMaterial = GetBaseMaterial())
+		if (UMaterialInterface* BaseMaterial = GetPreviewBaseMaterial())
 		{
 			Material = UMaterialInstanceDynamic::Create(BaseMaterial, this);
 			if (Material)
 			{
-				Material->SetTextureParameterValue(TEXT("SlateUI"), GetWhiteTexture());
+				Material->SetTextureParameterValue(TEXT("SlateUI"), GetPreviewWhiteTexture());
 				Material->SetScalarParameterValue(TEXT("OpacityFromTexture"), 1.0f);
-				Material->SetVectorParameterValue(TEXT("TintColorAndOpacity"), ArcColor);
+				Material->SetVectorParameterValue(TEXT("TintColorAndOpacity"), ArcTint);
 			}
 		}
 	}

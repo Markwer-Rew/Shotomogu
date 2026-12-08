@@ -11,7 +11,7 @@ namespace
 	const FLinearColor CoreColor(10.0f, 6.5f, 2.6f, 1.0f);
 	const FLinearColor ShellColor(7.5f, 1.8f, 0.18f, 0.85f);
 
-	UTexture2D* GetWhiteTexture()
+	UTexture2D* GetExplosionWhiteTexture()
 	{
 		static TStrongObjectPtr<UTexture2D> WhiteTexture;
 		if (!WhiteTexture.IsValid())
@@ -36,7 +36,7 @@ namespace
 		return WhiteTexture.Get();
 	}
 
-	UMaterialInterface* GetBaseMaterial()
+	UMaterialInterface* GetExplosionBaseMaterial()
 	{
 		static TStrongObjectPtr<UMaterialInterface> BaseMaterial;
 		if (!BaseMaterial.IsValid())
@@ -121,11 +121,11 @@ void AGrenadeExplosionActor::Init(float InRadius, float InLifeTime)
 	BuildSphere(Mesh, 0, 0.45f);
 	BuildSphere(Mesh, 1, 1.0f);
 
-	if (UMaterialInterface* BaseMaterial = GetBaseMaterial())
+	if (UMaterialInterface* BaseMaterial = GetExplosionBaseMaterial())
 	{
 		CoreMaterial = UMaterialInstanceDynamic::Create(BaseMaterial, this);
 		OuterMaterial = UMaterialInstanceDynamic::Create(BaseMaterial, this);
-		UTexture2D* White = GetWhiteTexture();
+		UTexture2D* White = GetExplosionWhiteTexture();
 
 		if (CoreMaterial)
 		{

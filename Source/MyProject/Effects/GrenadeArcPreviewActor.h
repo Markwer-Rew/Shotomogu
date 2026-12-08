@@ -18,6 +18,8 @@ public:
 
 	void UpdateArc(const TArray<FVector>& Points, const FVector& ViewLocation);
 
+	void SetArcTint(const FLinearColor& InTint);
+
 private:
 	void BuildMesh(const TArray<FVector>& Points, const FVector& ViewLocation);
 
@@ -26,4 +28,6 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UMaterialInstanceDynamic> Material;
+
+	FLinearColor ArcTint = FLinearColor(8.0f, 4.2f, 0.9f, 1.0f);
 };

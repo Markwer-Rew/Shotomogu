@@ -42,6 +42,8 @@ private:
 	UPROPERTY()
 	TObjectPtr<UCanvasRenderTarget2D> MatrixTarget;
 
+	TWeakObjectPtr<USkeletalMeshComponent> SourceMeshWeak;
+
 	UPROPERTY()
 	TObjectPtr<UMaterialInstanceDynamic> CloneMaterial;
 

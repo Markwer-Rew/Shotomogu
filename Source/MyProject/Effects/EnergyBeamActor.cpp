@@ -46,7 +46,7 @@ namespace
 		return GradientTexture.Get();
 	}
 
-	UMaterialInterface* GetBeamBaseMaterial()
+	UMaterialInterface* GetEnergyBeamBaseMaterial()
 	{
 		static TStrongObjectPtr<UMaterialInterface> BaseMaterial;
 		if (!BaseMaterial.IsValid())
@@ -88,7 +88,7 @@ void AEnergyBeamActor::Init(const FVector& InStart, const FVector& InDirection, 
 	BeamLength = FMath::Max(100.0f, InLength);
 	Age = 0.0f;
 
-	UMaterialInterface* BaseMaterial = GetBeamBaseMaterial();
+	UMaterialInterface* BaseMaterial = GetEnergyBeamBaseMaterial();
 	if (BaseMaterial)
 	{
 		CoreMaterial = UMaterialInstanceDynamic::Create(BaseMaterial, this);

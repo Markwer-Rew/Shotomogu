@@ -16,7 +16,7 @@ namespace
 	constexpr float GravityZ = -980.0f;
 	constexpr float GrenadeRadius = 9.0f;
 
-	UTexture2D* GetWhiteTexture()
+	UTexture2D* GetProjectileWhiteTexture()
 	{
 		static TStrongObjectPtr<UTexture2D> WhiteTexture;
 		if (!WhiteTexture.IsValid())
@@ -41,7 +41,7 @@ namespace
 		return WhiteTexture.Get();
 	}
 
-	UMaterialInterface* GetBaseMaterial()
+	UMaterialInterface* GetProjectileBaseMaterial()
 	{
 		static TStrongObjectPtr<UMaterialInterface> BaseMaterial;
 		if (!BaseMaterial.IsValid())
@@ -129,12 +129,12 @@ void AGrenadeProjectileActor::Launch(const FVector& InVelocity, bool bInExplodeO
 	Age = 0.0f;
 
 	BuildBall(BallMesh);
-	if (UMaterialInterface* BaseMaterial = GetBaseMaterial())
+	if (UMaterialInterface* BaseMaterial = GetProjectileBaseMaterial())
 	{
 		BallMaterial = UMaterialInstanceDynamic::Create(BaseMaterial, this);
 		if (BallMaterial)
 		{
-			BallMaterial->SetTextureParameterValue(TEXT("SlateUI"), GetWhiteTexture());
+			BallMaterial->SetTextureParameterValue(TEXT("SlateUI"), GetProjectileWhiteTexture());
 			BallMaterial->SetScalarParameterValue(TEXT("OpacityFromTexture"), 1.0f);
 			BallMaterial->SetVectorParameterValue(TEXT("TintColorAndOpacity"), GrenadeColor);
 			BallMesh->SetMaterial(0, BallMaterial);
