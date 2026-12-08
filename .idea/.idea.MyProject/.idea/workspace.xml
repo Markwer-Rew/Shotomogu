@@ -19,19 +19,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="784e7c12-c0b6-47d2-b970-3d0d5f494995" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Graviton.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Graviton.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/CloneVisualActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/CloneVisualActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/CloneVisualActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/CloneVisualActor.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/EnergyBeamActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/EnergyBeamActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeArcPreviewActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeArcPreviewActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeArcPreviewActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeArcPreviewActor.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeExplosionActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeExplosionActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeProjectileActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/GrenadeProjectileActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/SacrificeAuraActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/SacrificeAuraActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Effects/SacrificeAuraActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Effects/SacrificeAuraActor.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/MyProject.Build.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/MyProject.Build.cs" afterDir="false" />
-    </list>
+    <list default="true" id="784e7c12-c0b6-47d2-b970-3d0d5f494995" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -73,7 +61,7 @@
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "NewAbilities",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -252,6 +240,7 @@
       <workItem from="1796683987924" duration="671000" />
       <workItem from="1796743214517" duration="745000" />
       <workItem from="1796769969810" duration="195000" />
+      <workItem from="1796771032737" duration="352000" />
     </task>
     <servers />
   </component>
