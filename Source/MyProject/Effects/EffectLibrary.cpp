@@ -41,7 +41,20 @@ void UEffectLibrary::SpawnLightningBeam(UObject* WorldContextObject, AActor* Sou
 		return;
 	}
 
-	const FVector BeamStart = ComputeBeamStart(SourceActor, TraceStart);
+	const FVector HandStart = ComputeBeamStart(SourceActor, TraceStart);
+
+	// When the shot is traced from a clone muzzle (close to the shooter), start the
+	// beam exactly there. Camera traces stay much farther away and keep the hand start.
+	FVector BeamStart = HandStart;
+	if (SourceActor && !TraceStart.IsNearlyZero())
+	{
+		const float DistanceToSource = FVector::Dist(TraceStart, SourceActor->GetActorLocation());
+		if (DistanceToSource < 250.0f)
+		{
+			BeamStart = TraceStart;
+		}
+	}
+
 	const FVector BeamEnd = bHit ? HitLocation : TraceEnd;
 
 	if (FVector::DistSquared(BeamStart, BeamEnd) < 100.0f)
