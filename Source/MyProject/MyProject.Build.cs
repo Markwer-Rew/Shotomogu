@@ -22,7 +22,11 @@ public class MyProject : ModuleRules
 				"BlueprintEditorLibrary",
 				"Kismet",
 				"KismetCompiler",
-				"EditorScriptingUtilities"
+				"EditorScriptingUtilities",
+				"UMG",
+				"UMGEditor",
+				"Slate",
+				"SlateCore"
 			});
 		}
 
