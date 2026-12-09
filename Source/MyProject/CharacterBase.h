@@ -48,4 +48,19 @@ public:
 
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+
+	UFUNCTION(BlueprintCallable, Category = "Minibot")
+	void BeginMinibotInteraction(USceneComponent* StandingPoint);
+
+	UFUNCTION(BlueprintCallable, Category = "Minibot")
+	void EndMinibotInteraction();
+
+private:
+	struct FMinibotReturnPose
+	{
+		FTransform ActorTransform;
+		FRotator ControlRotation;
+	};
+
+	TOptional<FMinibotReturnPose> MinibotReturnPose;
 };
