@@ -19,60 +19,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="784e7c12-c0b6-47d2-b970-3d0d5f494995" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Content/Materials/M_CloneMatrix.uasset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/DashTrailActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/DashTrailActor.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/ElectroRingActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/ElectroRingActor.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/EmiConeActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/EmiConeActor.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/HookRopeActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/HookRopeActor.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/TeleportArrowActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Effects/TeleportArrowActor.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/CloneLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/CloneLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/CloneVisualComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/CloneVisualComponent.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/DashLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/DashLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/ElectroLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/ElectroLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/ElectroTargetingComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/ElectroTargetingComponent.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/EmiLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/EmiLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/EmiTargetingComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/EmiTargetingComponent.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/GranadeLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/GranadeLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/GranadeTargetingComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/GranadeTargetingComponent.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/HookTargetingComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/HookTargetingComponent.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/SacrificeLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/SacrificeLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/SacrificeOverloadComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/SacrificeOverloadComponent.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/TeleportLibrary.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/TeleportLibrary.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/TeleportTargetingComponent.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/TeleportTargetingComponent.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultGameplayTags.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultGameplayTags.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Base.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Clones.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Clones.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Dash.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Dash.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_ElectroBurst.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_ElectroBurst.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Emi.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Emi.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Granade.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Granade.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Hook.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Hook.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Sacrifice.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Sacrifice.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Shoot.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Shoot.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Teleport.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Abilities/GA_Teleport.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Gameplay/HookLibrary.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/HookLibrary.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/MyProject/Gameplay/HookLibrary.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/MyProject/Gameplay/HookLibrary.h" afterDir="false" />
-    </list>
+    <list default="true" id="784e7c12-c0b6-47d2-b970-3d0d5f494995" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -87,6 +34,7 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Source/MyProject/AtributeSets/BasicAttributeSet.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/MyProject/AtributeSets/BasicAttributeSet.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/MyProject/Effects/LightningBeamActor.cpp" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -296,6 +244,7 @@
       <workItem from="1796771178876" duration="373000" />
       <workItem from="1796771626301" duration="408000" />
       <workItem from="1796807822309" duration="681000" />
+      <workItem from="1796810322461" duration="78000" />
     </task>
     <servers />
   </component>
