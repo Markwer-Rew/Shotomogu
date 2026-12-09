@@ -108,15 +108,11 @@ bool ATurretEnemy::CanSeePlayer(APawn* Player) const
 
 void ATurretEnemy::Sweep(float DeltaSeconds)
 {
-	SweepPhase += DeltaSeconds * SweepSpeed;
-	if (SweepPhase > 360.0f)
-	{
-		SweepPhase -= 360.0f;
-	}
 	if (GunMesh)
 	{
-		FRotator Rotation = BaseGunRotation;
-		Rotation.Yaw = BaseGunRotation.Yaw + SweepPhase;
+		FRotator Rotation = GunMesh->GetComponentRotation();
+		Rotation.Yaw = FRotator::NormalizeAxis(Rotation.Yaw + DeltaSeconds * SweepSpeed);
+		Rotation.Pitch = FMath::FixedTurn(Rotation.Pitch, BaseGunRotation.Pitch, DeltaSeconds * FMath::Abs(SweepSpeed));
 		GunMesh->SetWorldRotation(Rotation);
 	}
 }
@@ -275,17 +271,30 @@ void ATurretEnemy::Tick(float DeltaSeconds)
 	const bool bSeen = Player ? CanSeePlayer(Player) : false;
 	CooldownTimer = FMath::Max(0.0f, CooldownTimer - DeltaSeconds);
 
-	if (bWarning)
+	if (!bSeen)
 	{
-		if (!bSeen)
+		if (bWarning)
 		{
 			bWarning = false;
 			HideWarningIcons();
-			return;
 		}
 
+		// Hold the last aim until the player has been out of sight for the full delay.
+		const float SearchTime = DeltaSeconds - TargetLockTimeLeft;
+		TargetLockTimeLeft = FMath::Max(0.0f, TargetLockTimeLeft - DeltaSeconds);
+		if (SearchTime > 0.0f)
+		{
+			Sweep(SearchTime);
+		}
+		return;
+	}
+
+	TargetLockTimeLeft = TargetLossDelay;
+	AimAt(Player, DeltaSeconds);
+
+	if (bWarning)
+	{
 		WarningTimer -= DeltaSeconds;
-		AimAt(Player, DeltaSeconds);
 		UpdateWarningIcons(Player);
 
 		if (WarningTimer <= 0.0f)
@@ -298,15 +307,10 @@ void ATurretEnemy::Tick(float DeltaSeconds)
 		return;
 	}
 
-	if (bSeen && CooldownTimer <= 0.0f)
+	if (CooldownTimer <= 0.0f)
 	{
 		bWarning = true;
 		WarningTimer = TelegraphTime;
-		AimAt(Player, DeltaSeconds);
 		ShowWarningIcons(Player);
-		return;
 	}
-
-	HideWarningIcons();
-	Sweep(DeltaSeconds);
 }

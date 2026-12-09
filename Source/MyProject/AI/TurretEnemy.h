@@ -22,6 +22,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Turret")
 	float SweepSpeed = 22.0f;
 
+	UPROPERTY(EditAnywhere, Category = "Turret", meta = (ClampMin = "0.0"))
+	float TargetLossDelay = 3.0f;
+
 	UPROPERTY(EditAnywhere, Category = "Turret")
 	float TelegraphTime = 1.3f;
 
@@ -56,7 +59,7 @@ private:
 	TObjectPtr<ATurretAlertIcon> ScreenIcon;
 
 	FRotator BaseGunRotation = FRotator::ZeroRotator;
-	float SweepPhase = 0.0f;
+	float TargetLockTimeLeft = 0.0f;
 	float WarningTimer = 0.0f;
 	float CooldownTimer = 0.0f;
 	bool bWarning = false;
