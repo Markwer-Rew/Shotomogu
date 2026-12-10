@@ -19,6 +19,10 @@ public:
 
 	void AssignAbility(int32 SlotIndex, TSubclassOf<UGameplayAbility> AbilityClass);
 	TArray<FGameplayAbilitySpecHandle> GetSlotHandles() const;
+	TArray<TSubclassOf<UGameplayAbility>> GetSlotAbilities() const;
+
+	/** Re-grants the saved slot abilities after a level transition. */
+	void RestoreSlots(const TArray<TSubclassOf<UGameplayAbility>>& Abilities);
 
 private:
 	UAbilitySystemComponent* GetAbilitySystem() const;

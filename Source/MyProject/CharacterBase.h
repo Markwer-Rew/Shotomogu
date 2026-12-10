@@ -47,6 +47,7 @@ protected:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 	virtual void PossessedBy(AController* NewController) override;
 
@@ -78,6 +79,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Stand Upgrades")
 	int32 GetStandUpgradePercent(EStandUpgrade Upgrade) const;
 
+	void GetStandUpgradePercents(TArray<int32>& OutPercents) const;
+	void RestoreStandUpgrades(const TArray<int32>& Percents);
+
 	UFUNCTION(BlueprintPure, Category = "Stand Upgrades")
 	float ScalePrimaryShotDamage(float BaseDamage) const;
 
@@ -89,6 +93,8 @@ public:
 	FStandUpgradesChanged OnStandUpgradesChanged;
 
 private:
+	void RestorePersistentProgress();
+
 	struct FMinibotReturnPose
 	{
 		FTransform ActorTransform;
