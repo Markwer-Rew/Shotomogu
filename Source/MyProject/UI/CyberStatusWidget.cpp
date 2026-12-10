@@ -175,6 +175,12 @@ TSharedRef<SWidget> UCyberStatusWidget::RebuildWidget()
 	return Bars.ToSharedRef();
 }
 
+void UCyberStatusWidget::ReleaseSlateResources(bool bReleaseChildren)
+{
+	Bars.Reset();
+	Super::ReleaseSlateResources(bReleaseChildren);
+}
+
 void UCyberStatusWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
