@@ -29,7 +29,8 @@ void UBossFacePlayerComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 
 	const FRotator Current = Owner->GetActorRotation();
-	YawError = FRotator::NormalizeAxis(ToPlayer.Rotation().Yaw - Current.Yaw);
+	const float DesiredYaw = ToPlayer.Rotation().Yaw + FacingYawOffset;
+	YawError = FRotator::NormalizeAxis(DesiredYaw - Current.Yaw);
 	const float Step = FMath::Clamp(YawError, -RotationSpeed * DeltaTime, RotationSpeed * DeltaTime);
 	Owner->SetActorRotation(FRotator(0.0f, Current.Yaw + Step, 0.0f));
 	bFacingPlayer = FMath::Abs(YawError) < 5.0f;

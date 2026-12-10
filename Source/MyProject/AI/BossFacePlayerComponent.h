@@ -19,6 +19,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Facing")
 	float MaxDistance = 4000.0f;
 
+	/** Compensates for the boss mesh facing left of the actor forward axis. */
+	UPROPERTY(EditAnywhere, Category = "Facing")
+	float FacingYawOffset = -90.0f;
+
 	UFUNCTION(BlueprintPure, Category = "Facing")
 	bool IsFacingPlayer() const { return bFacingPlayer; }
 
