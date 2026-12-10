@@ -9,6 +9,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "Gameplay/CharacterAbilitySystemComponent.h"
+#include "Gameplay/PlayerProgressSubsystem.h"
+#include "TimerManager.h"
 
 namespace
 {
@@ -60,6 +62,32 @@ void ACharacterBase::BeginPlay()
 		BaseMoveSpeed = Movement->MaxWalkSpeed;
 	}
 	Movement->MaxWalkSpeed = BaseMoveSpeed;
+
+	if (UPlayerProgressSubsystem* Progress = UPlayerProgressSubsystem::Get(this))
+	{
+		if (Progress->HasSavedProgress())
+		{
+			GetWorldTimerManager().SetTimerForNextTick(this, &ACharacterBase::RestorePersistentProgress);
+		}
+	}
+}
+
+void ACharacterBase::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	// OpenLevel destroys the pawn before the level itself ends, so save on any teardown.
+	if (UPlayerProgressSubsystem* Progress = UPlayerProgressSubsystem::Get(this))
+	{
+		Progress->CaptureFromPlayer(this);
+	}
+	Super::EndPlay(EndPlayReason);
+}
+
+void ACharacterBase::RestorePersistentProgress()
+{
+	if (UPlayerProgressSubsystem* Progress = UPlayerProgressSubsystem::Get(this))
+	{
+		Progress->ApplyToPlayer(this);
+	}
 }
 
 // Called every frame
@@ -193,6 +221,41 @@ int32 ACharacterBase::GetStandUpgradePercent(EStandUpgrade Upgrade) const
 {
 	const int32 Index = static_cast<int32>(Upgrade);
 	return Index < static_cast<int32>(EStandUpgrade::Count) ? StandUpgradePercents[Index] : 0;
+}
+
+void ACharacterBase::GetStandUpgradePercents(TArray<int32>& OutPercents) const
+{
+	OutPercents.SetNum(static_cast<int32>(EStandUpgrade::Count));
+	for (int32 Index = 0; Index < OutPercents.Num(); ++Index)
+	{
+		OutPercents[Index] = StandUpgradePercents[Index];
+	}
+}
+
+void ACharacterBase::RestoreStandUpgrades(const TArray<int32>& Percents)
+{
+	for (int32 Index = 0; Index < static_cast<int32>(EStandUpgrade::Count); ++Index)
+	{
+		StandUpgradePercents[Index] = Percents.IsValidIndex(Index) ? FMath::Max(0, Percents[Index]) : 0;
+	}
+	LastStandUpgrade = EStandUpgrade::Count;
+
+	if (AbilitySystemComponent)
+	{
+		const FGameplayAttribute MaxHealthAttribute = UBasicAttributeSet::GetMaxHealthAttribute();
+		const float HealthMultiplier = 1.0f + GetStandUpgradePercent(EStandUpgrade::MaxHealth) * 0.01f;
+		const float NewMaxHealth = AbilitySystemComponent->GetNumericAttributeBase(MaxHealthAttribute) * HealthMultiplier;
+		AbilitySystemComponent->SetNumericAttributeBase(MaxHealthAttribute, NewMaxHealth);
+		// New levels start at full health with the restored maximum.
+		AbilitySystemComponent->SetNumericAttributeBase(UBasicAttributeSet::GetHealthAttribute(), NewMaxHealth);
+	}
+
+	if (UCharacterMovementComponent* Movement = GetCharacterMovement())
+	{
+		Movement->MaxWalkSpeed = BaseMoveSpeed * (1.0f + GetStandUpgradePercent(EStandUpgrade::MoveSpeed) * 0.01f);
+	}
+
+	OnStandUpgradesChanged.Broadcast();
 }
 
 float ACharacterBase::ScalePrimaryShotDamage(float BaseDamage) const

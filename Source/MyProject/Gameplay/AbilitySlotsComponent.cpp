@@ -34,6 +34,50 @@ TArray<FGameplayAbilitySpecHandle> UAbilitySlotsComponent::GetSlotHandles() cons
 	return Result;
 }
 
+TArray<TSubclassOf<UGameplayAbility>> UAbilitySlotsComponent::GetSlotAbilities() const
+{
+	TArray<TSubclassOf<UGameplayAbility>> Result = SlotAbilities;
+	Result.SetNum(4);
+	return Result;
+}
+
+void UAbilitySlotsComponent::RestoreSlots(const TArray<TSubclassOf<UGameplayAbility>>& Abilities)
+{
+	UAbilitySystemComponent* AbilitySystem = GetAbilitySystem();
+	AActor* Owner = GetOwner();
+	if (!AbilitySystem || !Owner)
+	{
+		return;
+	}
+
+	for (FGameplayAbilitySpecHandle& Handle : SlotHandles)
+	{
+		if (Handle.IsValid())
+		{
+			AbilitySystem->ClearAbility(Handle);
+		}
+	}
+	SlotAbilities.Init(nullptr, 4);
+	SlotHandles.Init(FGameplayAbilitySpecHandle(), 4);
+
+	bool bAnyRestored = false;
+	for (int32 Index = 0; Index < 4; ++Index)
+	{
+		if (Abilities.IsValidIndex(Index) && Abilities[Index])
+		{
+			AssignAbility(Index, Abilities[Index]);
+			bAnyRestored = true;
+		}
+	}
+
+	if (!bAnyRestored)
+	{
+		FGameplayEventData Payload;
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(Owner,
+			FGameplayTag::RequestGameplayTag(TEXT("Event.Abilities.Changed"), false), Payload);
+	}
+}
+
 void UAbilitySlotsComponent::RemoveFromPool(TSubclassOf<UGameplayAbility> AbilityClass)
 {
 	AActor* Owner = GetOwner();
