@@ -3,11 +3,14 @@
 #include "AtributeSets/BasicAttributeSet.h"
 #include "Brushes/SlateColorBrush.h"
 #include "CharacterBase.h"
+#include "Fonts/FontMeasure.h"
 #include "Fonts/SlateFontInfo.h"
+#include "Framework/Application/SlateApplication.h"
 #include "GameplayEffect.h"
 #include "GameplayTagContainer.h"
 #include "Misc/Paths.h"
 #include "Rendering/DrawElements.h"
+#include "Rendering/SlateRenderer.h"
 #include "Types/SlateEnums.h"
 #include "Widgets/SLeafWidget.h"
 
@@ -42,12 +45,12 @@ namespace
 
 	const FSlateFontInfo& LabelFont()
 	{
-		static const FSlateFontInfo Font = MakeFont(12, FLinearColor(0.02f, 0.0f, 0.0f));
+		static const FSlateFontInfo Font = MakeFont(16, FLinearColor(0.02f, 0.0f, 0.0f));
 		return Font;
 	}
 }
 
-/** Minimal angular HUD: thin chamfered health bar and dash cooldown bar. */
+/** Angular HUD for health and dash cooldown. */
 class SCyberStatusBars : public SLeafWidget
 {
 public:
@@ -142,17 +145,19 @@ public:
 		};
 
 		Text(TEXT("HP"), LabelFont(), 0.0f, 0.0f, HealthLine.CopyWithNewOpacity(0.8f), LayerId + 5);
-		DrawBar(0.0f, 28.0f, 800.0f, 22.0f, HealthPercent, HealthCore, HealthLine);
+		DrawBar(0.0f, 25.0f, 800.0f, 30.0f, HealthPercent, HealthCore, HealthLine);
 
 		const FString HealthValue = FString::Printf(TEXT("%d"), FMath::RoundToInt(Health));
 		const FString HealthMax = FString::Printf(TEXT("%d"), FMath::RoundToInt(MaxHealth));
-		Text(HealthValue, HealthBigFont(), 840.0f, 6.0f, HealthHot.CopyWithNewOpacity(0.25f), LayerId + 4);
-		Text(HealthValue, HealthBigFont(), 839.0f, 5.0f, HealthHot, LayerId + 5);
-		Text(TEXT("/"), HealthSmallFont(), 928.0f, 22.0f, HealthLine.CopyWithNewOpacity(0.55f), LayerId + 5);
-		Text(HealthMax, HealthSmallFont(), 941.0f, 19.0f, HealthLine.CopyWithNewOpacity(0.6f), LayerId + 5);
+		constexpr float HealthValueX = 839.0f;
+		const float HealthValueWidth = FSlateApplication::Get().GetRenderer()->GetFontMeasureService()
+			->Measure(HealthValue, HealthBigFont()).X;
+		Text(HealthValue, HealthBigFont(), HealthValueX + 1.0f, 6.0f, HealthHot.CopyWithNewOpacity(0.25f), LayerId + 4);
+		Text(HealthValue, HealthBigFont(), HealthValueX, 5.0f, HealthHot, LayerId + 5);
+		Text(HealthMax, HealthSmallFont(), HealthValueX + HealthValueWidth + 3.0f, 7.0f, HealthHot, LayerId + 5);
 
-		Text(TEXT("DASH"), LabelFont(), 0.0f, 70.0f, DashLine.CopyWithNewOpacity(0.75f), LayerId + 5);
-		DrawBar(0.0f, 96.0f, 620.0f, 15.0f, DashPercent, DashCore, DashLine);
+		Text(TEXT("DASH"), LabelFont(), 0.0f, 66.0f, DashLine.CopyWithNewOpacity(0.75f), LayerId + 5);
+		DrawBar(0.0f, 92.0f, 620.0f, 23.0f, DashPercent, DashCore, DashLine);
 		Text(bDashReady ? TEXT("READY") : FString::Printf(TEXT("%.1fs"), CooldownRemaining), DashBigFont(),
 			642.0f, 79.0f, bDashReady ? DashHot : DashHot.CopyWithNewOpacity(0.88f), LayerId + 5);
 

@@ -83,9 +83,23 @@ UPlayerProgressSubsystem* UPlayerProgressSubsystem::Get(const UObject* WorldCont
 	return GameInstance ? GameInstance->GetSubsystem<UPlayerProgressSubsystem>() : nullptr;
 }
 
+void UPlayerProgressSubsystem::ResetRunProgress(const UObject* WorldContextObject)
+{
+	if (UPlayerProgressSubsystem* Progress = Get(WorldContextObject))
+	{
+		// The outgoing pawn calls CaptureFromPlayer during travel; don't recreate this run's snapshot.
+		Progress->DiscardedWorld = WorldContextObject->GetWorld();
+		Progress->bHasSavedProgress = false;
+		Progress->Coins = 0;
+		Progress->StandPrice = 0;
+		Progress->SlotAbilities.Reset();
+		Progress->StandPercents.Reset();
+	}
+}
+
 void UPlayerProgressSubsystem::CaptureFromPlayer(ACharacterBase* Player)
 {
-	if (!Player)
+	if (!Player || Player->GetWorld() == DiscardedWorld.Get())
 	{
 		return;
 	}
