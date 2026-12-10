@@ -7,6 +7,7 @@
 
 class ACharacterBase;
 class UGameplayAbility;
+class UWorld;
 
 /** Keeps money, ability slots and stand upgrades alive across level transitions. */
 UCLASS()
@@ -17,12 +18,17 @@ class MYPROJECT_API UPlayerProgressSubsystem : public UGameInstanceSubsystem
 public:
 	static UPlayerProgressSubsystem* Get(const UObject* WorldContextObject);
 
+	UFUNCTION(BlueprintCallable, Category = "Player Progress", meta = (WorldContext = "WorldContextObject"))
+	static void ResetRunProgress(const UObject* WorldContextObject);
+
 	bool HasSavedProgress() const { return bHasSavedProgress; }
 
 	void CaptureFromPlayer(ACharacterBase* Player);
 	void ApplyToPlayer(ACharacterBase* Player);
 
 private:
+	TWeakObjectPtr<UWorld> DiscardedWorld;
+
 	UPROPERTY()
 	bool bHasSavedProgress = false;
 
