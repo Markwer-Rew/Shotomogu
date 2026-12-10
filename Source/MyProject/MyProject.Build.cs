@@ -12,7 +12,7 @@ public class MyProject : ModuleRules
 	
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "GeometryCollectionEngine" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "GameplayAbilities", "GameplayTasks", "GameplayTags", "ProceduralMeshComponent", "AIModule", "NavigationSystem", "UMG", "SlateCore" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "GameplayAbilities", "GameplayTasks", "GameplayTags", "ProceduralMeshComponent", "AIModule", "NavigationSystem", "UMG", "Slate", "SlateCore" });
 
 		if (Target.bBuildEditor)
 		{
@@ -23,8 +23,7 @@ public class MyProject : ModuleRules
 				"Kismet",
 				"KismetCompiler",
 				"EditorScriptingUtilities",
-				"UMGEditor",
-				"Slate"
+				"UMGEditor"
 			});
 		}
 
