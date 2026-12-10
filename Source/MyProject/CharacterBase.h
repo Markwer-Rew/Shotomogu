@@ -6,8 +6,21 @@
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
 #include "AbilitySystemComponent.h"
+#include "Containers/StaticArray.h"
 #include "CharacterBase.generated.h"
 
+UENUM(BlueprintType)
+enum class EStandUpgrade : uint8
+{
+	PrimaryDamage,
+	MaxHealth,
+	MoveSpeed,
+	CooldownReduction,
+	DamageReduction,
+	Count UMETA(Hidden)
+};
+
+DECLARE_MULTICAST_DELEGATE(FStandUpgradesChanged);
 
 UCLASS()
 class MYPROJECT_API ACharacterBase : public ACharacter, public IAbilitySystemInterface
@@ -55,6 +68,26 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Minibot")
 	void EndMinibotInteraction();
 
+	/** Zero inherits the speed configured on Character Movement. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement", meta = (ClampMin = "0.0"))
+	float BaseMoveSpeed = 0.0f;
+
+	UFUNCTION(BlueprintCallable, Category = "Stand Upgrades")
+	void GrantRandomStandUpgrade();
+
+	UFUNCTION(BlueprintPure, Category = "Stand Upgrades")
+	int32 GetStandUpgradePercent(EStandUpgrade Upgrade) const;
+
+	UFUNCTION(BlueprintPure, Category = "Stand Upgrades")
+	float ScalePrimaryShotDamage(float BaseDamage) const;
+
+	UFUNCTION(BlueprintPure, Category = "Stand Upgrades")
+	float ScaleAbilityCooldown(float BaseCooldown) const;
+
+	float GetIncomingDamageMultiplier() const;
+	EStandUpgrade GetLastStandUpgrade() const { return LastStandUpgrade; }
+	FStandUpgradesChanged OnStandUpgradesChanged;
+
 private:
 	struct FMinibotReturnPose
 	{
@@ -63,4 +96,6 @@ private:
 	};
 
 	TOptional<FMinibotReturnPose> MinibotReturnPose;
+	TStaticArray<int32, static_cast<int32>(EStandUpgrade::Count)> StandUpgradePercents{InPlace, 0};
+	EStandUpgrade LastStandUpgrade = EStandUpgrade::Count;
 };

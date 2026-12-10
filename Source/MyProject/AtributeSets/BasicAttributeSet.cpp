@@ -40,6 +40,25 @@ void UBasicAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute,
 	
 }
 
+bool UBasicAttributeSet::PreGameplayEffectExecute(FGameplayEffectModCallbackData& Data)
+{
+	if (!Super::PreGameplayEffectExecute(Data))
+	{
+		return false;
+	}
+
+	FGameplayModifierEvaluatedData& Modifier = Data.EvaluatedData;
+	if (Modifier.Attribute == GetHealthAttribute() && Modifier.Magnitude < 0.0f &&
+		(Modifier.ModifierOp == EGameplayModOp::AddBase || Modifier.ModifierOp == EGameplayModOp::AddFinal))
+	{
+		if (const ACharacterBase* Character = Cast<ACharacterBase>(Data.Target.GetAvatarActor()))
+		{
+			Modifier.Magnitude *= Character->GetIncomingDamageMultiplier();
+		}
+	}
+	return true;
+}
+
 void UBasicAttributeSet::PostGameplayEffectExecute(const struct FGameplayEffectModCallbackData& Data)
 {
 	Super::PostGameplayEffectExecute(Data);

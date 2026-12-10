@@ -8,6 +8,31 @@
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
+#include "Gameplay/CharacterAbilitySystemComponent.h"
+
+namespace
+{
+	constexpr int32 MinStandUpgradePercent = 5;
+	constexpr int32 MaxStandUpgradePercent = 15;
+	constexpr int32 MaxReductionPercent = 95;
+
+	int32 RollStandUpgradePercent()
+	{
+		constexpr int32 OutcomeCount = MaxStandUpgradePercent - MinStandUpgradePercent + 1;
+		// Lower percentages get progressively more tickets: 5 has 11, and 15 has 1.
+		int32 Ticket = FMath::RandHelper(OutcomeCount * (OutcomeCount + 1) / 2);
+		for (int32 Percent = MinStandUpgradePercent; Percent < MaxStandUpgradePercent; ++Percent)
+		{
+			const int32 Weight = MaxStandUpgradePercent - Percent + 1;
+			if (Ticket < Weight)
+			{
+				return Percent;
+			}
+			Ticket -= Weight;
+		}
+		return MaxStandUpgradePercent;
+	}
+}
 
 // Sets default values
 ACharacterBase::ACharacterBase()
@@ -16,7 +41,7 @@ ACharacterBase::ACharacterBase()
 	PrimaryActorTick.bCanEverTick = true;
 
 	// Add the ability system component
-	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
+	AbilitySystemComponent = CreateDefaultSubobject<UCharacterAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
 	AbilitySystemComponent->SetIsReplicated(true);
 	AbilitySystemComponent->SetReplicationMode(ASCReplicationMode);
 	
@@ -28,6 +53,13 @@ ACharacterBase::ACharacterBase()
 void ACharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
+
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	if (BaseMoveSpeed <= 0.0f)
+	{
+		BaseMoveSpeed = Movement->MaxWalkSpeed;
+	}
+	Movement->MaxWalkSpeed = BaseMoveSpeed;
 }
 
 // Called every frame
@@ -122,4 +154,58 @@ void ACharacterBase::EndMinibotInteraction()
 	{
 		PlayerController->SetControlRotation(ReturnPose.ControlRotation);
 	}
+}
+
+void ACharacterBase::GrantRandomStandUpgrade()
+{
+	const int32 Percent = RollStandUpgradePercent();
+	TArray<EStandUpgrade, TInlineAllocator<static_cast<int32>(EStandUpgrade::Count)>> EligibleUpgrades;
+	for (int32 Index = 0; Index < static_cast<int32>(EStandUpgrade::Count); ++Index)
+	{
+		const EStandUpgrade Upgrade = static_cast<EStandUpgrade>(Index);
+		const bool bIsReduction = Upgrade == EStandUpgrade::CooldownReduction || Upgrade == EStandUpgrade::DamageReduction;
+		if (!bIsReduction || StandUpgradePercents[Index] + Percent <= MaxReductionPercent)
+		{
+			EligibleUpgrades.Add(Upgrade);
+		}
+	}
+
+	LastStandUpgrade = EligibleUpgrades[FMath::RandHelper(EligibleUpgrades.Num())];
+	const int32 OldPercent = GetStandUpgradePercent(LastStandUpgrade);
+	StandUpgradePercents[static_cast<int32>(LastStandUpgrade)] += Percent;
+	const float UpgradeMultiplier = 1.0f + GetStandUpgradePercent(LastStandUpgrade) * 0.01f;
+
+	if (LastStandUpgrade == EStandUpgrade::MaxHealth)
+	{
+		const FGameplayAttribute Attribute = UBasicAttributeSet::GetMaxHealthAttribute();
+		const float BaseHealth = AbilitySystemComponent->GetNumericAttributeBase(Attribute);
+		AbilitySystemComponent->SetNumericAttributeBase(Attribute, BaseHealth * UpgradeMultiplier / (1.0f + OldPercent * 0.01f));
+	}
+	else if (LastStandUpgrade == EStandUpgrade::MoveSpeed)
+	{
+		GetCharacterMovement()->MaxWalkSpeed = BaseMoveSpeed * UpgradeMultiplier;
+	}
+
+	OnStandUpgradesChanged.Broadcast();
+}
+
+int32 ACharacterBase::GetStandUpgradePercent(EStandUpgrade Upgrade) const
+{
+	const int32 Index = static_cast<int32>(Upgrade);
+	return Index < static_cast<int32>(EStandUpgrade::Count) ? StandUpgradePercents[Index] : 0;
+}
+
+float ACharacterBase::ScalePrimaryShotDamage(float BaseDamage) const
+{
+	return BaseDamage * (1.0f + GetStandUpgradePercent(EStandUpgrade::PrimaryDamage) * 0.01f);
+}
+
+float ACharacterBase::ScaleAbilityCooldown(float BaseCooldown) const
+{
+	return BaseCooldown * (1.0f - GetStandUpgradePercent(EStandUpgrade::CooldownReduction) * 0.01f);
+}
+
+float ACharacterBase::GetIncomingDamageMultiplier() const
+{
+	return 1.0f - GetStandUpgradePercent(EStandUpgrade::DamageReduction) * 0.01f;
 }
